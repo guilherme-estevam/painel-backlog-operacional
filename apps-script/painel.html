@@ -56,6 +56,12 @@ body.dark .seg-tlote{color:#c79ee8}
 .sec-lbl::after{content:'';flex:1;height:1px;background:var(--bdr)}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px} /* 22/12: 2ª aba com 4 áreas + Geral */
+.g5>.card{zoom:.9}
+.mot-g4>*{zoom:.82}.mot-g4 th,.mot-g4 th *{word-break:keep-all;overflow-wrap:normal;hyphens:none}.mot-g4 th{white-space:nowrap;letter-spacing:0;padding-left:4px!important;padding-right:4px!important}.mot-g4 td{padding-left:4px!important;padding-right:4px!important} /* 22/12: 2ª linha dos Motivos (4 áreas) compacta */
+.g5 .rx-hd{flex-wrap:wrap;row-gap:2px}.g5 .rx-tt{flex:1 1 0;min-width:0;white-space:normal;overflow:visible;text-overflow:clip}.g5 .rx-when{flex-basis:100%;margin-left:0;text-align:left;order:3} /* 22/12: nome inteiro nos cards de 5 colunas */
+@media(max-width:1400px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.g5{grid-template-columns:1fr}}
 .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .card{background:var(--sur);border:1px solid var(--bdr);border-radius:10px;overflow:hidden}
 /* Resumo Executivo v2 (classes rx-*; o v1 continua com as classes c-*) */
@@ -1452,7 +1458,7 @@ footer{padding:10px 24px;border-top:1px solid var(--bdr);text-align:center;font-
 
 <div id="tab2" class="tab-pane"><div class="main">
   <div id="al2"></div>
-  <div class="sec-lbl"><button class="pc-resumo-btn" onclick="abrirParcialDia()" title="Ver a produção do Customer hoje, por pessoa, em todas as áreas">Resumo Executivo <span>👥 Produção do dia</span></button></div><div class="g4" id="cd2"></div>
+  <div class="sec-lbl"><button class="pc-resumo-btn" onclick="abrirParcialDia()" title="Ver a produção do Customer hoje, por pessoa, em todas as áreas">Resumo Executivo <span>👥 Produção do dia</span></button></div><div class="g5" id="cd2"></div>
   <div class="sec-lbl">Visão por Canal</div>
   <div class="leg-evo">
     <b>Como ler:</b>
@@ -1727,7 +1733,7 @@ footer{padding:10px 24px;border-top:1px solid var(--bdr);text-align:center;font-
   <div data-comoler="1" style="font-size:10.5px;color:var(--mut);margin-bottom:10px;background:var(--sur);border:1px solid var(--bdr);border-radius:10px;padding:10px 12px;line-height:1.6">
     <strong>Início do dia</strong> = quantidade daquele motivo congelada às 08:00 (não muda o dia inteiro) · <strong>Atual</strong> = quantidade agora, atualizada toda hora · <strong>Diferença</strong> = quantos tickets daquele motivo já saíram do backlog (▼ verde) ou entraram (▲ vermelho) desde o início do dia.
   </div>
-  <div class="g3" id="motivos-body"></div>
+  <div id="motivos-body"></div>
 
   <div class="sec-lbl" style="margin-top:18px">📈 Motivos × SLA — evolução por motivo, hora a hora</div>
   <div data-comoler="1" style="font-size:10.5px;color:var(--mut);margin-bottom:10px;background:var(--sur);border:1px solid var(--bdr);border-radius:10px;padding:10px 12px;line-height:1.6">
@@ -1844,12 +1850,12 @@ var BASE_H = 8;
 var SLA_F = ['1 dia','2 dias','3 dias','4-5 dias','6-10 dias','11-20 dias','maior 20 dias'];
 var SLA_A = ['4-5 dias','6-10 dias','11-20 dias','maior 20 dias'];
 var TAB1 = ['Nível 1','Nível 2','Nível 3'];
-var TAB2 = ['Customer Atendimento','Reclame aqui','Tratamento em lote','Resolução automática']; // 22/12: Resolução automática entra no lugar do card Geral
+var TAB2 = ['Customer Atendimento','Reclame aqui','Tratamento em lote','Resolução automática']; // 22/12: Resolução automática na aba (4 áreas + Geral)
 var TAB3 = ['Conciliação','Triagem','Ouvidoria','Pós-transacional','Segurança','Averbação','Pagamento','Prevenção a Fraude','Performance de pagamento','Operações e Customer','Conciliação banking','Portabilidade','CRM','Produto','Jurídico','Pré-contratação'];
 var FALL = TAB1.concat(TAB2).concat(TAB3);
 var HA = TAB1.concat(['Reclame aqui','Tratamento em lote','Resolução automática']); // 22/12: Resolução automática entra no Histórico // Histórico: TAB2 sem Cobrança (ver seção do filtro de Segmentos)
 // Aba Motivos: N1/N2/N3 + as 3 áreas abaixo, nesta ordem (item 1 do pedido de ajuste)
-var MOTIVOS_AREAS = TAB1.concat(['Customer Atendimento','Reclame aqui','Tratamento em lote']);
+var MOTIVOS_AREAS = TAB1.concat(['Customer Atendimento','Reclame aqui','Tratamento em lote','Resolução automática']); // 22/12: + Resolução automática
 var COR = {'Nível 1':'#2E86AB','Nível 2':'#4F3F91','Nível 3':'#A51E5B','Cobrança':'#E07B39','Reclame aqui':'#2A7F5F','Tratamento em lote':'#7B4FA6','Customer Atendimento':'#B8860B','Resolução automática':'#0891B2'};
 var COR_DARK = {'Nível 1':'#5ec2f2','Nível 2':'#b3a2f7','Nível 3':'#ff6fa8','Cobrança':'#ffab5e','Reclame aqui':'#4fd9a0','Tratamento em lote':'#c79ee8','Customer Atendimento':'#FFD35C','Resolução automática':'#5AD1E6'};
 var HK = {'Nível 1':'N1','Nível 2':'N2','Nível 3':'N3','Cobrança':'Cobr','Reclame aqui':'RA','Tratamento em lote':'TLote','Customer Atendimento':'CustAt','Resolução automática':'ResAut'};
@@ -2661,7 +2667,7 @@ function bMotivosArea(area) { /* layout original; 19/10: explicação ao passar 
 function rMotivos() {
   var el=document.getElementById('motivos-body');
   if(!el)return;
-  el.innerHTML=MOTIVOS_AREAS.map(function(a){return bMotivosArea(a);}).join('');
+  el.innerHTML='<div class="g3">'+MOTIVOS_AREAS.filter(function(a){return TAB1.indexOf(a)>=0;}).map(function(a){return bMotivosArea(a);}).join('')+'</div><div class="g4 mot-g4" style="margin-top:10px">'+MOTIVOS_AREAS.filter(function(a){return TAB1.indexOf(a)<0;}).map(function(a){return bMotivosArea(a);}).join('')+'</div>'; // 22/12: 1ª linha N1-N3, 2ª linha as demais
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -3568,7 +3574,7 @@ function rAll() {
   rTA('cd1','ev1','sl1','d0-1','al1',TAB1,'N1+N2+N3');
   rCanal('ev1',TAB1,'N1+N2+N3');
   rSlaGeral('sl1-geral',TAB1,'Geral N1+N2+N3');
-  rTA('cd2','ev2','sl2','d0-2','al2',TAB2,null); // 22/12: sem card Geral nesta aba (Resolução automática ocupa o lugar)
+  rTA('cd2','ev2','sl2','d0-2','al2',TAB2,'C.Atend.+RA+T.Lote+Res.Aut.'); // 22/12: Geral de volta, somando as 4 áreas
   rCanal('ev2',TAB2,'C.Atend.+RA+T.Lote+Res.Aut.');
   rSlaGeral('sl2-geral',TAB2,'Geral C.Atend.+RA+T.Lote+Res.Aut.');
   renderTab3();rHist();rMotivos();rMotivosSla();
@@ -4207,9 +4213,9 @@ function rBacklogChart() {
   atualizarBotoesModo();
   if(!dts.length){cv.style.display='none';if(em)em.style.display='block';return;}
   cv.style.display='block';if(em)em.style.display='none';
-  var labels=[],dN1=[],dN2=[],dN3=[],dRA=[],dTLote=[],dTot=[];
+  var labels=[],dN1=[],dN2=[],dN3=[],dRA=[],dTLote=[],dResAut=[],dTot=[];
   dts.forEach(function(dt){
-    var vN1,vN2,vN3,vRA,vTLote;
+    var vN1,vN2,vN3,vRA,vTLote,vResAut;
     if(dt===hojeStr&&!HIST.some(function(r){return r.data===dt&&r.tipo==='Backlog';})){
       // usa o valor ao vivo (ainda não existe linha de hoje no Histórico)
       vN1=(S['Nível 1']&&S['Nível 1'].evo[BASE_H])?S['Nível 1'].evo[BASE_H].backlog:0;
@@ -4217,6 +4223,7 @@ function rBacklogChart() {
       vN3=(S['Nível 3']&&S['Nível 3'].evo[BASE_H])?S['Nível 3'].evo[BASE_H].backlog:0;
       vRA=(S['Reclame aqui']&&S['Reclame aqui'].evo[BASE_H])?S['Reclame aqui'].evo[BASE_H].backlog:0;
       vTLote=(S['Tratamento em lote']&&S['Tratamento em lote'].evo[BASE_H])?S['Tratamento em lote'].evo[BASE_H].backlog:0;
+vResAut=(S['Resolução automática']&&S['Resolução automática'].evo[BASE_H])?S['Resolução automática'].evo[BASE_H].backlog:0;
     } else {
       var rBL=null;
       HIST.forEach(function(r){if(r.data===dt&&r.tipo==='Backlog')rBL=r;});
@@ -4225,15 +4232,16 @@ function rBacklogChart() {
       vN3=rBL&&rBL['N3_i']!=null?rBL['N3_i']:0;
       vRA=rBL&&rBL['RA_i']!=null?rBL['RA_i']:0;
       vTLote=rBL&&rBL['TLote_i']!=null?rBL['TLote_i']:0;
+vResAut=rBL&&rBL['ResAut_i']!=null?rBL['ResAut_i']:0;
     }
     labels.push(dt.slice(0,5));
-    dN1.push(vN1);dN2.push(vN2);dN3.push(vN3);dRA.push(vRA);dTLote.push(vTLote);dTot.push(vN1+vN2+vN3+vRA+vTLote);
+    dN1.push(vN1);dN2.push(vN2);dN3.push(vN3);dRA.push(vRA);dTLote.push(vTLote);dResAut.push(vResAut);dTot.push(vN1+vN2+vN3+vRA+vTLote+vResAut);
   });
   var H2=240;var cs=prepararCanvas(cv,28,H2);var ctx=cs.ctx;var W=cs.W;
   var P={t:16,r:12,b:40,l:50};var cW=W-P.l-P.r;var cH=H2-P.t-P.b;
-  var seriesArr=[dN1,dN2,dN3,dRA,dTLote,dTot];
-  var mx=Math.max.apply(null,dN1.concat(dN2).concat(dN3).concat(dRA).concat(dTLote).concat(dTot).concat([1]));var nb=labels.length;
-  var CORES_N=document.body.classList.contains('dark')?['#5ec2f2','#b3a2f7','#ff6fa8','#4fd9a0','#c79ee8','#ffab5e']:['#2E86AB','#4F3F91','#A51E5B','#2A7F5F','#7B4FA6','#E07B39'];
+  var seriesArr=[dN1,dN2,dN3,dRA,dTLote,dResAut,dTot];
+  var mx=Math.max.apply(null,dN1.concat(dN2).concat(dN3).concat(dRA).concat(dTLote).concat(dResAut).concat(dTot).concat([1]));var nb=labels.length;
+  var CORES_N=document.body.classList.contains('dark')?['#5ec2f2','#b3a2f7','#ff6fa8','#4fd9a0','#c79ee8','#5AD1E6','#ffab5e']:['#2E86AB','#4F3F91','#A51E5B','#2A7F5F','#7B4FA6','#0891B2','#E07B39'];
   desenharGrade(ctx,P,cW,cH,mx);
   var gW;
   if(histModoBacklog==='bar'){
@@ -5816,7 +5824,7 @@ function emgRender() {
   }).join('');
   var prev = '';
   if (EMG.res) {
-    var ar = [['Nível 1', 'N1'], ['Nível 2', 'N2'], ['Nível 3', 'N3'], ['Cobrança', 'Cobrança'], ['Reclame aqui', 'RA'], ['Tratamento em lote', 'T. Lote']];
+    var ar = [['Nível 1', 'N1'], ['Nível 2', 'N2'], ['Nível 3', 'N3'], ['Cobrança', 'Cobrança'], ['Reclame aqui', 'RA'], ['Tratamento em lote', 'T. Lote'], ['Resolução automática', 'Res.Aut.']];
     var hr = Object.keys(EMG.res).map(Number).sort(function(a, b) { return a - b; });
     prev = '<div class="emg-prev"><table><thead><tr><th>Hora</th>' + ar.map(function(x) { return '<th class="n">' + x[1] + '</th>'; }).join('') + '</tr></thead><tbody>'
       + hr.map(function(h) { var r = EMG.res[h]; return '<tr><td>' + String(h).padStart(2, '0') + 'h' + (h === 8 ? ' <small>+ Triagem</small>' : '') + '</td>' + ar.map(function(x) { var a = r[x[0]] || {}; return '<td class="n">' + (a.backlog != null ? fm(a.backlog) : '—') + '<small>D0 ' + (a.faixas && a.faixas.d0 != null ? fm(a.faixas.d0) : '—') + '</small></td>'; }).join('') + '</tr>'; }).join('')
