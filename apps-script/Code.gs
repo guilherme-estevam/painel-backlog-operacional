@@ -1225,7 +1225,7 @@ function contaCustomer_(k) { return CONTAS_CUSTOMER[String(k || '').trim().toLow
 // ── Motivos x SLA: lista de tickets de uma célula (área × motivo × faixa × hora) ──────────────────────
 // O painel pede a lista; o Apps Script filtra a foto dos tickets abertos daquela hora (gravada pelo n8n a cada
 // rodada na aba tickets_lista) e devolve na hora — sem chamar o n8n, então funciona fora da VPN.
-var TKM_AREAS = ['Nível 1','Nível 2','Nível 3','Customer Atendimento','Reclame aqui','Tratamento em lote'];
+var TKM_AREAS = ['Nível 1','Nível 2','Nível 3','Customer Atendimento','Reclame aqui','Tratamento em lote','Resolução automática'];
 var TKM_FAIXAS = ['d0','1 dia','2 dias','3 dias','4-5 dias','6-10 dias','11-20 dias','maior 20 dias','backlog','total'];
 function getTicketsMotivoCalc_(area, motivo, faixa, hora, ultimaHora, data) {
   hora = Number(hora); ultimaHora = Number(ultimaHora);
