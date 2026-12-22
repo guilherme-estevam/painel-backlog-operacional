@@ -6,10 +6,10 @@ Painel web para acompanhar, hora a hora, a fila de tickets de atendimento (backl
 
 ## O que o painel mostra
 
-- **Resumo Executivo por grupo de áreas** (abas *N1·N2·N3*, *Atendimento·RA·Lote·Res.Aut.* e *Demais Áreas*): fila às 8h, fila agora, variação, D0 (tickets abertos no dia), produção do dia por tipo (backlog x D0) e por quem trabalhou (agentes x lote), e **aging médio** da fila.
+- **Resumo Executivo por grupo de áreas** (abas *N1·N2·N3*, *Atendimento·RA·Lote·Res.Aut.* e *Demais Áreas*): fila às 8h, fila agora, variação, D0 (tickets abertos no dia), produção do dia por tipo (backlog x D0) e por quem trabalhou (agentes x lote), e **aging médio** da fila. Cada grupo tem também um card **Geral**, que soma as áreas da aba.
 - **Evolução hora a hora** de cada área e do grupo.
 - **Faixas de SLA** (prazo vencido, vence hoje, no prazo…) por área e por hora, com a lista de tickets de cada célula.
-- **Motivos x SLA**: quais motivos concentram a fila e em que faixa de prazo.
+- **Motivos por área** e **Motivos x SLA**: quais motivos concentram a fila e em que faixa de prazo. Na aba Motivos, os níveis 1 a 3 ficam na primeira linha e as demais áreas na segunda.
 - **Produção · Capacidade x Realizado**: produção por pessoa e por área comparada à capacidade planejada, com filtros de coordenação e cargo e tabelas com cabeçalho fixo.
 - **Histórico diário** e **Consolidado do mês**: backlog no início e no fim do dia, D0 e produção, com gráficos e exportação.
 - Tema claro/escuro, animações de entrada e layout responsivo.
