@@ -1,8 +1,8 @@
-# Painel Backlog Operacional
+# Backlog Operacional
 
 Painel web para acompanhar, hora a hora, a fila de tickets de atendimento (backlog), os prazos de SLA e a produção das equipes. Construído com **Google Apps Script + Google Sheets**, alimentado por um workflow **n8n** que consulta um data warehouse (Databricks).
 
-> **Versão anonimizada, publicada só para estudo.** Todos os nomes de pessoas, usuários, e-mails, endereços internos, IDs, nomes de tabelas e a marca da empresa foram removidos ou trocados por valores fictícios (`usuario.01`, `Pessoa B`, `Coordenação A`, `tb_historico_tickets`, `https://exemplo.invalid`…). Não há nenhum dado real de operação ou de colaboradores neste repositório.
+> **Sobre esta versão:** este repositório é uma versão de portfólio. Todos os dados são fictícios (`usuario.01`, `Pessoa B`, `Coordenação A`), nomes de pessoas, e-mails, endereços internos, IDs, nomes de tabelas e a marca da empresa foram removidos ou trocados por marcadores (`tb_historico_tickets`, `https://exemplo.invalid`, `COLE_AQUI_O_ID_DA_PLANILHA`), e nenhum dado real de operação ou de colaboradores foi incluído.
 
 ## O que o painel mostra
 
@@ -51,7 +51,7 @@ apps-script/
   painel.html   interface completa do painel
 ```
 
-## Como implantar (para estudo)
+## Como executar
 
 1. Crie uma planilha no Google Sheets e um projeto Apps Script ligado a ela.
 2. Copie `Code.gs` e `painel.html` para o projeto.
@@ -59,7 +59,7 @@ apps-script/
 4. Implante como **App da Web** (Implantar → Nova implantação).
 5. Envie um estado de teste por `POST` para a URL da implantação (no formato esperado por `doPost`) ou adapte o seu próprio fluxo de dados.
 
-Sem um fluxo de dados configurado, o painel abre vazio: ele foi feito para receber o estado de um processo externo (no original, o n8n).
+Sem um fluxo de dados configurado, o painel abre vazio: ele foi feito para receber o estado de um processo externo (em produção, o n8n).
 
 ## Tecnologias
 
